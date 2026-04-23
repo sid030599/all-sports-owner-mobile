@@ -78,9 +78,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
-    const tokens = await loginWithEmailPassword(email, password);
+    const { tokens, userId } = await loginWithEmailPassword(email, password);
     await tokenStorage.setTokens(tokens.access, tokens.refresh);
-    const userId = getUserIdFromAccessToken(tokens.access);
     const profile = await fetchUserDetails(userId, tokens.access);
     setUser(profile);
   }, []);

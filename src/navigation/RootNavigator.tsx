@@ -3,11 +3,11 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { ActivityIndicator, useColorScheme, View } from "react-native";
 import { useAuth } from "../auth/AuthContext";
 import { LoginScreen } from "../screens/LoginScreen";
-import { HomeScreen } from "../screens/HomeScreen";
+import { OwnerNavigator } from "./OwnerNavigator";
 
 export type RootStackParamList = {
   Login: undefined;
-  Home: undefined;
+  OwnerApp: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -29,9 +29,9 @@ export function RootNavigator() {
       <Stack.Navigator screenOptions={{ headerShown: true }}>
         {user ? (
           <Stack.Screen
-            name="Home"
-            component={HomeScreen}
-            options={{ title: "Owner" }}
+            name="OwnerApp"
+            component={OwnerNavigator}
+            options={{ headerShown: false }}
           />
         ) : (
           <Stack.Screen
