@@ -25,11 +25,30 @@ npm install
 npm run start
 ```
 
+## Physical device (Expo Go)
+
+Metro must be reachable from your phone. If the QR code shows `exp://192.168.x.x:8081` but Expo Go says **could not connect to the development server**:
+
+1. **iOS Local Network** — Settings → **Expo Go** → turn **Local Network** on (required on iOS 14+).
+2. **Same network** — Phone and Mac on the same Wi‑Fi (not guest Wi‑Fi). Turn off VPN on both.
+3. **Router isolation** — Many routers block phone↔Mac traffic. Use a tunnel instead:
+   ```bash
+   npm run start:tunnel
+   ```
+   Scan the new QR code (URL will look like `exp://….exp.direct` or similar, not `192.168.x.x`).
+4. **Hotspot workaround** — Connect the Mac to the iPhone’s Personal Hotspot, then `npm run start:clear`.
+5. **API URL** — `.env` `EXPO_PUBLIC_API_URL` must use your Mac’s LAN IP and Django must listen on all interfaces:
+   ```bash
+   python manage.py runserver 0.0.0.0:8000
+   ```
+   If you use `start:tunnel` for Metro, the API may still need a LAN IP or its own tunnel unless the phone can reach `192.168.x.x:8000`.
+
 ## Scripts
 
 | Script        | Purpose                |
 | ------------- | ---------------------- |
-| `npm run start` | Expo dev server        |
+| `npm run start` | Expo dev server (LAN)  |
+| `npm run start:tunnel` | Expo via ngrok (works when LAN is blocked) |
 | `npm run ios` / `npm run android` | Open simulator / device |
 | `npm run typecheck` | `tsc --noEmit`     |
 | `npm run lint`  | ESLint (Expo config)   |
