@@ -59,15 +59,24 @@ function parseRefreshTokens(json: unknown, previousRefresh: string): AuthTokens 
   return { access, refresh };
 }
 
+function networkErrorMessage(): string {
+  return `Cannot reach the API at ${API_BASE_URL}. Check that Django is running (python manage.py runserver 0.0.0.0:8000), your phone is on the same Wi‑Fi, and EXPO_PUBLIC_API_URL matches this Mac's IP (run: ipconfig getifaddr en0). Restart Expo after changing .env.`;
+}
+
 export async function loginWithEmailPassword(
   email: string,
   password: string,
 ): Promise<LoginResult> {
-  const response = await fetch(`${API_BASE_URL}/auth/token/`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/auth/token/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+  } catch {
+    throw new Error(networkErrorMessage());
+  }
 
   const json: unknown = await response.json().catch(() => ({}));
   if (!response.ok) {
